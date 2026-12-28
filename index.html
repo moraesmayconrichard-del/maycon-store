@@ -12,213 +12,105 @@
 *{box-sizing:border-box}
 
 body{
- margin:0;
- background:#090909;
- color:white;
+ margin:0;background:#090909;color:white;
  font-family:Arial,Helvetica,sans-serif;
 }
 
 header{
- padding:20px 6%;
- display:flex;
- justify-content:space-between;
- align-items:center;
- flex-wrap:wrap;
- gap:15px;
- background:#111;
- border-bottom:1px solid #292929;
+ padding:20px 6%;display:flex;
+ align-items:center;justify-content:space-between;
+ background:#101010;border-bottom:1px solid #292929;
+ gap:15px;flex-wrap:wrap;
 }
 
-.logo{
- font-size:25px;
- font-weight:900;
-}
-
+.logo{font-size:25px;font-weight:900}
 .logo span{color:#ed2525}
 
-nav{
- display:flex;
- gap:20px;
- align-items:center;
- flex-wrap:wrap;
-}
-
-nav a{
- color:#bbb;
- text-decoration:none;
- font-size:14px;
-}
-
-nav a:hover{color:red}
+nav{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+nav a{color:#bbb;text-decoration:none;font-size:14px}
+nav a:hover{color:#ff3434}
 
 button{
- border:0;
- padding:13px 18px;
- border-radius:8px;
- font-weight:bold;
- cursor:pointer;
+ border:0;border-radius:8px;padding:12px 17px;
+ font-weight:bold;cursor:pointer;
 }
 
-.btn-red{
- background:#e32626;
- color:white;
-}
-
-.btn-dark{
- background:#292929;
- color:white;
-}
+.btn-red{background:#e32626;color:white}
+.btn-dark{background:#252525;color:white}
 
 .hero{
- padding:85px 7%;
- background:
- radial-gradient(ellipse at 80% 40%,#581111,#190c0c 40%,#090909 75%);
+ padding:75px 7%;min-height:340px;
+ background:radial-gradient(ellipse at 80% 40%,#451010 0%,#171010 35%,#090909 75%);
 }
 
-.hero small{
- color:#ff4545;
- letter-spacing:3px;
- font-weight:bold;
-}
+.hero small{color:#ff4b4b;letter-spacing:3px;font-weight:bold}
+.hero h1{font-size:clamp(34px,6vw,60px);margin:15px 0}
+.hero h1 span{color:#ed2929}
+.hero p{color:#bbb;max-width:520px;line-height:1.7}
 
-.hero h1{
- font-size:clamp(35px,6vw,65px);
- margin:18px 0;
-}
-
-.hero h1 span{color:#ed2525}
-
-.hero p{
- color:#bbb;
- max-width:550px;
- line-height:1.8;
-}
-
-.section{
- padding:40px 6%;
-}
-
-.section-title{
- font-size:26px;
- margin-bottom:8px;
-}
-
-.muted{
- color:#999;
- font-size:14px;
-}
+.section{padding:35px 6%}
+.section-title{font-size:25px;margin:0 0 8px}
+.muted{color:#999;font-size:14px}
 
 .products{
  display:grid;
  grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
- gap:22px;
- margin-top:25px;
+ gap:20px;margin-top:25px;
 }
 
 .product{
- background:#151515;
- border:1px solid #292929;
- border-radius:13px;
- overflow:hidden;
- transition:.2s;
-}
-
-.product:hover{
- transform:translateY(-5px);
- border-color:#e32626;
+ background:#141414;border:1px solid #292929;
+ border-radius:13px;overflow:hidden;
 }
 
 .product img{
- width:100%;
- height:180px;
- object-fit:cover;
- background:#222;
- display:block;
+ width:100%;height:175px;object-fit:cover;
+ background:#222;display:block;
 }
 
 .product-info{padding:17px}
-
-.product h3{
- margin:0 0 10px;
- font-size:19px;
-}
-
-.product p{
- color:#aaa;
- font-size:13px;
- line-height:1.6;
-}
-
-.price{
- font-size:23px;
- font-weight:bold;
- color:#ff4141;
- margin:15px 0;
-}
-
+.product h3{margin:0 0 9px;font-size:18px}
+.product p{color:#aaa;font-size:13px;line-height:1.5;min-height:38px}
+.price{font-size:21px;font-weight:bold;color:#ff4141;margin:14px 0}
 .product button{width:100%}
-
-.status{
- color:#aaa;
- font-size:14px;
- margin-top:18px;
-}
-
-.empty{
- background:#151515;
- padding:30px;
- border:1px dashed #444;
- border-radius:12px;
- text-align:center;
- color:#aaa;
-}
+.status{color:#aaa;font-size:14px;margin-top:18px}
 
 .admin-area{
- display:none;
- background:#141414;
- border:1px solid #333;
- padding:22px;
- border-radius:12px;
- margin-top:20px;
+ display:none;background:#111;border:1px solid #333;
+ border-radius:12px;padding:20px;margin-top:20px;
 }
 
-.field{margin:14px 0}
-
-.field label{
- display:block;
- color:#bbb;
- margin-bottom:7px;
- font-size:13px;
-}
+.field{margin:12px 0}
+.field label{display:block;color:#bbb;font-size:13px;margin-bottom:7px}
 
 .field input,.field textarea{
- width:100%;
- padding:13px;
- background:#090909;
- color:white;
- border:1px solid #383838;
- border-radius:7px;
- font-size:15px;
+ width:100%;padding:13px;border-radius:7px;
+ border:1px solid #383838;background:#090909;
+ color:white;font-size:15px;
 }
 
-.field textarea{
- min-height:90px;
+.field textarea{min-height:85px;resize:vertical}
+
+.admin-actions{display:flex;gap:8px;flex-wrap:wrap}
+
+.admin-product{
+ display:flex;justify-content:space-between;
+ align-items:center;gap:10px;padding:12px 0;
+ border-bottom:1px solid #333;flex-wrap:wrap;
 }
 
 footer{
- background:#111;
- border-top:1px solid #292929;
- padding:30px;
- text-align:center;
- color:#888;
- font-size:13px;
- margin-top:40px;
+ margin-top:50px;padding:25px 6%;text-align:center;
+ background:#101010;border-top:1px solid #292929;
+ color:#888;font-size:13px;
 }
+
+#administracao{display:none!important}
 
 @media(max-width:600px){
  header{padding:17px 5%}
  .hero{padding:55px 6%}
- .section{padding:30px 5%}
+ .section{padding:28px 5%}
 }
 </style>
 </head>
@@ -232,24 +124,16 @@ footer{
   <a href="#inicio">Início</a>
   <a href="#produtos">Produtos</a>
   <a href="#suporte">Suporte</a>
-  <button class="btn-dark" onclick="abrirAdmin()">
-   ADMINISTRADOR
-  </button>
  </nav>
 </header>
 
 <section class="hero" id="inicio">
  <small>GAMING DIGITAL • PREMIUM EXPERIENCE</small>
 
- <h1>
-  SUA EXPERIÊNCIA<br>
-  GAMER <span>COMEÇA AQUI.</span>
- </h1>
+ <h1>SUA EXPERIÊNCIA<br>
+ GAMER <span>COMEÇA AQUI.</span></h1>
 
- <p>
-  Encontre packs, configurações e produtos digitais
-  para elevar seu jogo a outro nível.
- </p>
+ <p>Encontre packs, configurações e produtos digitais para elevar seu jogo a outro nível.</p>
 
  <a href="#produtos">
   <button class="btn-red">EXPLORAR PRODUTOS</button>
@@ -260,445 +144,406 @@ footer{
 
 <section class="section" id="produtos">
  <h2 class="section-title">🔥 PRODUTOS EM DESTAQUE</h2>
+ <p class="muted">Confira nossos produtos digitais exclusivos.</p>
 
- <p class="muted">
-  Confira nossos produtos digitais exclusivos.
- </p>
-
- <div id="statusProdutos" class="status">
-  Carregando produtos...
- </div>
-
+ <div id="statusProdutos" class="status">Carregando produtos...</div>
  <div id="listaProdutos" class="products"></div>
 </section>
+<!-- ÁREA ADMINISTRATIVA PRIVADA -->
 
 <section class="section" id="administracao">
- <h2 class="section-title">🔐 Área administrativa</h2>
 
- <p class="muted">
-  Acesso exclusivo ao proprietário da loja.
- </p>
+<h2 class="section-title">🔐 MAYCON STORE ADMIN</h2>
 
- <div id="loginAdmin" class="admin-area">
-  <h3>Entrar como administrador</h3>
+<div id="loginAdmin" class="admin-area">
+<h3>Entrar como administrador</h3>
 
-  <div class="field">
-   <label>E-mail</label>
-   <input id="emailAdmin" type="email">
-  </div>
+<div class="field">
+<label>E-mail</label>
+<input id="emailAdmin" type="email" placeholder="Seu e-mail">
+</div>
 
-  <div class="field">
-   <label>Senha</label>
-   <input id="senhaAdmin" type="password">
-  </div>
+<div class="field">
+<label>Senha</label>
+<input id="senhaAdmin" type="password" placeholder="Sua senha">
+</div>
 
-  <button class="btn-red" onclick="entrarAdmin()">
-   ENTRAR
-  </button>
+<button class="btn-red" onclick="entrarAdmin()">ENTRAR</button>
 
-  <p id="statusLogin" class="status"></p>
- </div>
+<p id="statusLogin" class="status"></p>
+</div>
 
- <div id="painelAdmin" class="admin-area">
-  <h3>Gerenciar produtos</h3>
+<div id="painelAdmin" class="admin-area">
 
-  <input id="idProduto" type="hidden">
+<h3>Gerenciar produtos</h3>
 
-  <div class="field">
-   <label>Nome do produto</label>
-   <input id="nomeProduto" placeholder="Ex.: Pack Premium">
-  </div>
+<input id="idProduto" type="hidden">
 
-  <div class="field">
-   <label>Descrição</label>
-   <textarea id="descricaoProduto"></textarea>
-  </div>
+<div class="field">
+<label>Nome do produto</label>
+<input id="nomeProduto" placeholder="Ex.: Pack Premium">
+</div>
 
-  <div class="field">
-   <label>Preço (R$)</label>
-   <input id="precoProduto" type="number" step="0.01">
-  </div>
+<div class="field">
+<label>Descrição</label>
+<textarea id="descricaoProduto"></textarea>
+</div>
 
-  <div class="field">
-   <label>Imagem do produto</label>
-   <input id="imagemProduto" type="file" accept="image/*">
-  </div>
+<div class="field">
+<label>Preço (R$)</label>
+<input id="precoProduto" type="number" min="0" step="0.01">
+</div>
 
-  <button class="btn-red" onclick="salvarProduto()">
-   SALVAR PRODUTO
-  </button>
+<div class="field">
+<label>Imagem do produto</label>
+<input id="imagemProduto" type="file" accept="image/*">
+</div>
 
-  <button class="btn-dark" onclick="limparFormulario()">
-   LIMPAR
-  </button>
+<div class="admin-actions">
+<button class="btn-red" onclick="salvarProduto()">SALVAR PRODUTO</button>
+<button class="btn-dark" onclick="limparFormulario()">LIMPAR</button>
+<button class="btn-dark" onclick="sairAdmin()">SAIR</button>
+</div>
 
-  <button class="btn-dark" onclick="sairAdmin()">
-   SAIR
-  </button>
+<p id="statusAdmin" class="status"></p>
 
-  <p id="statusAdmin" class="status"></p>
+<h3>Produtos cadastrados</h3>
+<div id="listaAdmin"></div>
 
-  <h3>Produtos cadastrados</h3>
-  <div id="listaAdmin"></div>
- </div>
+</div>
 </section>
 
 <section class="section" id="suporte">
- <h2 class="section-title">Precisa de ajuda?</h2>
+<h2 class="section-title">Precisa de ajuda?</h2>
+<p class="muted">Entre em contato com o suporte da MAYCON STORE.</p>
 
- <p class="muted">
-  Nossa equipe está pronta para ajudar.
- </p>
-
- <a href="https://wa.me/5522997676868" target="_blank">
-  <button class="btn-red">FALAR COM SUPORTE</button>
- </a>
+<a href="https://wa.me/5522997676868" target="_blank">
+<button class="btn-red">FALAR COM O SUPORTE</button>
+</a>
 </section>
 
 </main>
 
 <footer>
- MAYCON STORE © 2026 — Todos os direitos reservados.
+MAYCON STORE © 2026 — Todos os direitos reservados.
 </footer>
+
 <script>
 const SUPABASE_URL = "https://avnpdopyctkrlrulxyop.supabase.co";
 
 const SUPABASE_KEY = "sb_publishable_J9_2S8e4wAh2mPnfrQEctQ_UVx_PGSc";
 
 const db = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
+SUPABASE_URL,
+SUPABASE_KEY
 );
 
 let produtos = [];
 let usuarioAdmin = null;
 
 function abrirAdmin(){
-  document.getElementById("administracao")
-    .scrollIntoView({behavior:"smooth"});
 
-  document.getElementById("loginAdmin").style.display="block";
+document.getElementById("administracao").style.display="block";
+document.getElementById("administracao").style.setProperty("display","block","important");
+
+document.getElementById("loginAdmin").style.display="block";
+
+document.getElementById("administracao").scrollIntoView({
+behavior:"smooth"
+});
+
 }
-
-function formatarPreco(valor){
-  return Number(valor).toLocaleString("pt-BR",{
-    style:"currency",
-    currency:"BRL"
-  });
-}
-
-function mostrarStatus(mensagem){
-  document.getElementById("statusProdutos").textContent=mensagem;
-}
-
+</script>
+<script>
 async function carregarProdutos(){
 
-  mostrarStatus("Carregando produtos...");
+ const status=document.getElementById("statusProdutos");
+ const lista=document.getElementById("listaProdutos");
 
-  const {data,error}=await db
-    .from("products")
-    .select("*")
-    .order("created_at",{ascending:false});
+ status.textContent="Carregando produtos...";
 
-  if(error){
-    mostrarStatus("Erro ao carregar produtos: "+error.message);
-    return;
-  }
+ const {data,error}=await db
+ .from("products")
+ .select("*")
+ .order("created_at",{ascending:false});
 
-  produtos=data || [];
+ if(error){
+  status.textContent="Erro ao carregar produtos: "+error.message;
+  return;
+ }
 
-  const lista=document.getElementById("listaProdutos");
-  lista.innerHTML="";
+ produtos=data || [];
+ lista.innerHTML="";
 
-  if(produtos.length===0){
-    mostrarStatus("Nenhum produto disponível no momento.");
-    return;
-  }
+ if(produtos.length===0){
+  status.textContent="Nenhum produto disponível.";
+  return;
+ }
 
-  mostrarStatus("");
+ status.textContent="";
 
-  produtos.forEach(produto=>{
+ produtos.forEach(p=>{
 
-    const imagem=produto.image_url ||
-      "https://placehold.co/600x400/151515/ffffff?text=MAYCON+STORE";
+  const card=document.createElement("article");
+  card.className="product";
 
-    const nome=produto.name || "Produto";
-    const descricao=produto.description || "";
-    const preco=formatarPreco(produto.price || 0);
+  const img=document.createElement("img");
+  img.src=p.image_url || "https://placehold.co/600x400";
+  img.alt=p.name;
 
-    const card=document.createElement("article");
-    card.className="product";
+  const info=document.createElement("div");
+  info.className="product-info";
 
-    const img=document.createElement("img");
-    img.src=imagem;
-    img.alt=nome;
+  const nome=document.createElement("h3");
+  nome.textContent=p.name;
 
-    const info=document.createElement("div");
-    info.className="product-info";
+  const descricao=document.createElement("p");
+  descricao.textContent=p.description || "";
 
-    const titulo=document.createElement("h3");
-    titulo.textContent=nome;
-
-    const texto=document.createElement("p");
-    texto.textContent=descricao;
-
-    const valor=document.createElement("div");
-    valor.className="price";
-    valor.textContent=preco;
-
-    const botao=document.createElement("button");
-    botao.className="btn-red";
-    botao.textContent="COMPRAR";
-
-    botao.onclick=()=>{
-      window.open(
-        "https://wa.me/5522997676868?text="+
-        encodeURIComponent("Olá! Quero comprar: "+nome),
-        "_blank"
-      );
-    };
-
-    info.append(titulo,texto,valor,botao);
-    card.append(img,info);
-    lista.appendChild(card);
+  const preco=document.createElement("div");
+  preco.className="price";
+  preco.textContent=Number(p.price).toLocaleString("pt-BR",{
+   style:"currency",currency:"BRL"
   });
+
+  const comprar=document.createElement("button");
+  comprar.className="btn-red";
+  comprar.textContent="COMPRAR";
+
+  comprar.onclick=()=>{
+   window.open(
+    "https://wa.me/5522997676868?text="+
+    encodeURIComponent("Olá! Quero comprar: "+p.name),
+    "_blank"
+   );
+  };
+
+  info.append(nome,descricao,preco,comprar);
+  card.append(img,info);
+  lista.appendChild(card);
+ });
 }
 
 async function entrarAdmin(){
 
-  const email=document.getElementById("emailAdmin").value;
-  const senha=document.getElementById("senhaAdmin").value;
-  const status=document.getElementById("statusLogin");
+ const email=document.getElementById("emailAdmin").value;
+ const senha=document.getElementById("senhaAdmin").value;
+ const status=document.getElementById("statusLogin");
 
-  status.textContent="Verificando acesso...";
+ status.textContent="Verificando...";
 
-  const {data,error}=await db.auth.signInWithPassword({
-    email,
-    password:senha
-  });
+ const {data,error}=await db.auth.signInWithPassword({
+  email:email,
+  password:senha
+ });
 
-  if(error){
-    status.textContent="Erro: "+error.message;
-    return;
-  }
+ if(error){
+  status.textContent="Erro: "+error.message;
+  return;
+ }
 
-  usuarioAdmin=data.user;
+ usuarioAdmin=data.user;
 
-  document.getElementById("loginAdmin").style.display="none";
-  document.getElementById("painelAdmin").style.display="block";
+ document.getElementById("loginAdmin").style.display="none";
+ document.getElementById("painelAdmin").style.display="block";
 
-  await carregarProdutos();
-  await listarAdmin();
-
+ await listarAdmin();
 }
 
 async function salvarProduto(){
 
-  if(!usuarioAdmin){
-    alert("Faça login primeiro.");
-    return;
+ if(!usuarioAdmin){
+  alert("Faça login primeiro.");
+  return;
+ }
+
+ const id=document.getElementById("idProduto").value;
+ const nome=document.getElementById("nomeProduto").value.trim();
+ const descricao=document.getElementById("descricaoProduto").value.trim();
+ const preco=Number(document.getElementById("precoProduto").value);
+ const arquivo=document.getElementById("imagemProduto").files[0];
+
+ const status=document.getElementById("statusAdmin");
+
+ if(!nome || !descricao || !Number.isFinite(preco) || preco<=0){
+  status.textContent="Preencha todos os campos corretamente.";
+  return;
+ }
+
+ status.textContent="Salvando...";
+
+ let imagemAtual=null;
+
+ if(id){
+  const antigo=produtos.find(p=>String(p.id)===String(id));
+  imagemAtual=antigo?.image_url || null;
+ }
+
+ if(arquivo){
+
+  const extensao=arquivo.name.split(".").pop();
+  const caminho=crypto.randomUUID()+"."+extensao;
+
+  const {error:uploadError}=await db.storage
+   .from("product-images")
+   .upload(caminho,arquivo);
+
+  if(uploadError){
+   status.textContent="Erro na imagem: "+uploadError.message;
+   return;
   }
 
-  const id=document.getElementById("idProduto").value;
-  const nome=document.getElementById("nomeProduto").value.trim();
-  const descricao=document.getElementById("descricaoProduto").value.trim();
-  const preco=Number(document.getElementById("precoProduto").value);
-  const arquivo=document.getElementById("imagemProduto").files[0];
+  const {data}=db.storage
+   .from("product-images")
+   .getPublicUrl(caminho);
 
-  const status=document.getElementById("statusAdmin");
+  imagemAtual=data.publicUrl;
+ }
 
-  if(!nome || !descricao || !Number.isFinite(preco) || preco<=0){
-    status.textContent="Preencha nome, descrição e preço corretamente.";
-    return;
-  }
+ const registro={
+  name:nome,
+  description:descricao,
+  price:preco,
+  image_url:imagemAtual
+ };
 
-  status.textContent="Salvando produto...";
+ let resultado;
 
-  let imagemAtual=null;
+ if(id){
+  resultado=await db.from("products")
+   .update(registro).eq("id",id);
+ }else{
+  resultado=await db.from("products")
+   .insert(registro);
+ }
 
-  if(id){
-    const existente=produtos.find(p=>String(p.id)===String(id));
-    imagemAtual=existente?.image_url || null;
-  }
+ if(resultado.error){
+  status.textContent="Erro: "+resultado.error.message;
+  return;
+ }
 
-  if(arquivo){
+ status.textContent="Produto salvo com sucesso!";
 
-    const extensao=arquivo.name.split(".").pop();
-    const caminho=crypto.randomUUID()+"."+extensao;
-
-    const {error:erroUpload}=await db.storage
-      .from("product-images")
-      .upload(caminho,arquivo,{upsert:false});
-
-    if(erroUpload){
-      status.textContent="Erro na imagem: "+erroUpload.message;
-      return;
-    }
-
-    const {data}=db.storage
-      .from("product-images")
-      .getPublicUrl(caminho);
-
-    imagemAtual=data.publicUrl;
-  }
-
-  const registro={
-    name:nome,
-    description:descricao,
-    price:preco,
-    image_url:imagemAtual
-  };
-
-  let resultado;
-
-  if(id){
-    resultado=await db.from("products")
-      .update(registro)
-      .eq("id",id);
-  }else{
-    resultado=await db.from("products")
-      .insert(registro);
-  }
-
-  if(resultado.error){
-    status.textContent="Erro: "+resultado.error.message;
-    return;
-  }
-
-  status.textContent="Produto salvo com sucesso!";
-
-  limparFormulario();
-  await carregarProdutos();
-  await listarAdmin();
+ limparFormulario();
+ await carregarProdutos();
+ await listarAdmin();
 }
 
 async function listarAdmin(){
 
-  const area=document.getElementById("listaAdmin");
-  area.innerHTML="";
+ const area=document.getElementById("listaAdmin");
+ area.innerHTML="";
 
-  const {data,error}=await db
-    .from("products")
-    .select("*")
-    .order("created_at",{ascending:false});
+ const {data,error}=await db
+  .from("products")
+  .select("*")
+  .order("created_at",{ascending:false});
 
-  if(error){
-    area.textContent="Erro: "+error.message;
-    return;
-  }
+ if(error){
+  area.textContent=error.message;
+  return;
+ }
 
-  produtos=data || [];
+ produtos=data || [];
 
-  produtos.forEach(p=>{
+ produtos.forEach(p=>{
 
-    const linha=document.createElement("div");
-    linha.className="admin-product";
+  const linha=document.createElement("div");
+  linha.className="admin-product";
 
-    const nome=document.createElement("strong");
-    nome.textContent=p.name+" — "+formatarPreco(p.price);
+  const nome=document.createElement("strong");
+  nome.textContent=p.name+" — R$ "+p.price;
 
-    const editar=document.createElement("button");
-    editar.className="btn-dark";
-    editar.textContent="EDITAR";
-    editar.onclick=()=>editarProduto(p.id);
+  const editar=document.createElement("button");
+  editar.className="btn-dark";
+  editar.textContent="EDITAR";
+  editar.onclick=()=>editarProduto(p.id);
 
-    const excluir=document.createElement("button");
-    excluir.className="btn-red";
-    excluir.textContent="EXCLUIR";
-    excluir.onclick=()=>excluirProduto(p.id);
+  const excluir=document.createElement("button");
+  excluir.className="btn-red";
+  excluir.textContent="EXCLUIR";
+  excluir.onclick=()=>excluirProduto(p.id);
 
-    linha.append(nome,editar,excluir);
-    area.appendChild(linha);
-  });
+  linha.append(nome,editar,excluir);
+  area.appendChild(linha);
+ });
 }
 
 function editarProduto(id){
 
-  const p=produtos.find(item=>String(item.id)===String(id));
+ const p=produtos.find(x=>String(x.id)===String(id));
+ if(!p)return;
 
-  if(!p)return;
+ document.getElementById("idProduto").value=p.id;
+ document.getElementById("nomeProduto").value=p.name || "";
+ document.getElementById("descricaoProduto").value=p.description || "";
+ document.getElementById("precoProduto").value=p.price || "";
 
-  document.getElementById("idProduto").value=p.id;
-  document.getElementById("nomeProduto").value=p.name || "";
-  document.getElementById("descricaoProduto").value=p.description || "";
-  document.getElementById("precoProduto").value=p.price || "";
-
-  document.getElementById("statusAdmin").textContent=
-    "Editando produto. Selecione outra imagem se desejar trocar.";
-
-  document.getElementById("administracao")
-    .scrollIntoView({behavior:"smooth"});
+ document.getElementById("administracao").scrollIntoView({
+  behavior:"smooth"
+ });
 }
 
 async function excluirProduto(id){
 
-  if(!confirm("Deseja realmente excluir este produto?"))return;
+ if(!confirm("Deseja excluir este produto?"))return;
 
-  const {error}=await db.from("products")
-    .delete()
-    .eq("id",id);
+ const {error}=await db.from("products")
+  .delete().eq("id",id);
 
-  if(error){
-    alert("Erro ao excluir: "+error.message);
-    return;
-  }
+ if(error){
+  alert("Erro: "+error.message);
+  return;
+ }
 
-  await carregarProdutos();
-  await listarAdmin();
+ await carregarProdutos();
+ await listarAdmin();
 }
 
 function limparFormulario(){
 
-  document.getElementById("idProduto").value="";
-  document.getElementById("nomeProduto").value="";
-  document.getElementById("descricaoProduto").value="";
-  document.getElementById("precoProduto").value="";
-  document.getElementById("imagemProduto").value="";
+ document.getElementById("idProduto").value="";
+ document.getElementById("nomeProduto").value="";
+ document.getElementById("descricaoProduto").value="";
+ document.getElementById("precoProduto").value="";
+ document.getElementById("imagemProduto").value="";
 }
 
 async function sairAdmin(){
 
-  await db.auth.signOut();
+ await db.auth.signOut();
 
-  usuarioAdmin=null;
+ usuarioAdmin=null;
 
-  document.getElementById("painelAdmin").style.display="none";
-  document.getElementById("loginAdmin").style.display="none";
+ document.getElementById("painelAdmin").style.display="none";
+ document.getElementById("loginAdmin").style.display="block";
 
-  limparFormulario();
+ limparFormulario();
 
-  alert("Você saiu da área administrativa.");
+ document.getElementById("administracao").style.display="none";
+ document.getElementById("administracao").style.setProperty("display","none","important");
+}
+
+function verificarAcesso(){
+
+ const parametros=new URLSearchParams(location.search);
+
+ if(parametros.get("admin")==="maycon2026"){
+  const area=document.getElementById("administracao");
+
+  area.style.setProperty("display","block","important");
+
+  document.getElementById("loginAdmin").style.display="block";
+ }
 }
 
 db.auth.onAuthStateChange((evento,sessao)=>{
-  usuarioAdmin=sessao?.user || null;
+ usuarioAdmin=sessao?.user || null;
 });
 
 carregarProdutos();
-</script>
-<script>
-document.addEventListener("DOMContentLoaded",async()=>{
+verificarAcesso();
 
-  const {data,error}=await db.auth.getSession();
-
-  if(error){
-    console.error("Erro na sessão:",error.message);
-    return;
-  }
-
-  if(data.session){
-
-    usuarioAdmin=data.session.user;
-
-    document.getElementById("loginAdmin").style.display="none";
-    document.getElementById("painelAdmin").style.display="block";
-
-    await listarAdmin();
-  }
-
-  await carregarProdutos();
-
-});
 </script>
 
 </body>
