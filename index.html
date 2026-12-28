@@ -3,59 +3,132 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Maycon Store | Premium</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAYCON STORE | Premium</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#0b0b0c;color:#f5f5f5;font-family:Arial,sans-serif}
-header{height:76px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;background:#101011;border-bottom:1px solid #252525;position:sticky;top:0;z-index:5}
-.logo{font-size:23px;font-weight:800;letter-spacing:1px}
-.logo span{color:#c92d36}
-nav{display:flex;gap:25px}
+body{
+ margin:0;
+ background:#0b0b0c;
+ color:#f5f5f5;
+ font-family:Arial,sans-serif;
+}
+header{
+ background:#111;
+ border-bottom:1px solid #292929;
+ padding:20px 7%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ flex-wrap:wrap;
+}
+.logo{font-size:24px;font-weight:bold}
+.logo span{color:#d52e38}
+nav{display:flex;gap:20px}
 nav a{color:#aaa;text-decoration:none;font-size:14px}
-nav a:hover{color:white}
-.hero{padding:95px 8%;background:radial-gradient(ellipse at 80% 40%,#291416 0%,#121011 42%,#0b0b0c 75%)}
-.hero small{color:#dc5960;letter-spacing:4px;font-weight:bold}
-.hero h1{font-size:clamp(38px,6vw,68px);max-width:650px;line-height:1.08;margin:20px 0}
-.hero h1 span{color:#d94a51}
-.hero p{color:#aaa;line-height:1.8;max-width:470px}
-.btn{display:inline-block;background:#c92d36;color:white;border:0;padding:15px 23px;border-radius:5px;text-decoration:none;font-weight:bold;cursor:pointer;margin-top:15px}
-.btn:hover{background:#a51d26}
-.section{padding:55px 8%}
-.heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px}
-.heading h2{font-size:26px}
-.heading span{color:#999;font-size:13px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px}
-.card{background:#151516;border:1px solid #29292b;border-radius:9px;overflow:hidden;transition:.25s}
-.card:hover{transform:translateY(-5px);border-color:#8e3036}
-.card img{width:100%;height:190px;object-fit:cover;background:#202022}
-.content{padding:18px}
-.content h3{margin:0 0 10px}
-.content p{color:#999;font-size:14px;line-height:1.5;min-height:40px}
-.price{font-size:23px;font-weight:bold;margin:16px 0;color:#f2f2f2}
-.buy{width:100%;background:#29292c;border:1px solid #414145;color:white;padding:12px;border-radius:5px;cursor:pointer}
-.buy:hover{background:#c92d36;border-color:#c92d36}
-.support{background:#151516;text-align:center;padding:55px 15px}
+nav a:hover{color:#fff}
+.hero{
+ padding:85px 8%;
+ background:radial-gradient(circle at 80% 30%,#351518,#0b0b0c 65%);
+}
+.hero small{color:#e05259;letter-spacing:4px}
+.hero h1{font-size:clamp(38px,6vw,65px);max-width:650px}
+.hero h1 span{color:#d52e38}
+.hero p{color:#aaa;line-height:1.8;max-width:480px}
+button,.btn{
+ display:inline-block;
+ background:#c92d36;
+ color:white;
+ border:0;
+ border-radius:5px;
+ padding:14px 20px;
+ font-weight:bold;
+ cursor:pointer;
+ text-decoration:none;
+}
+button:hover,.btn:hover{background:#a51e28}
+section{padding:45px 7%}
+h2{font-size:27px}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:20px;
+}
+.card{
+ background:#171719;
+ border:1px solid #29292b;
+ border-radius:9px;
+ overflow:hidden;
+}
+.card img{
+ width:100%;
+ height:190px;
+ object-fit:cover;
+}
+.content{padding:17px}
+.content p{color:#aaa;line-height:1.5}
+.price{font-size:23px;font-weight:bold;margin:15px 0}
+.buy{width:100%;background:#29292c}
+.buy:hover{background:#c92d36}
+.support{
+ background:#151516;
+ text-align:center;
+}
 .support p{color:#aaa}
-footer{padding:30px;text-align:center;background:#080809;color:#777;font-size:13px}
-.admin{max-width:600px;margin:25px auto;background:#151516;border:1px solid #333;border-radius:10px;padding:22px}
-input,textarea{width:100%;padding:13px;margin:7px 0 15px;background:#0d0d0e;color:white;border:1px solid #38383a;border-radius:5px}
+.admin{
+ max-width:600px;
+ margin:20px auto;
+ padding:22px;
+ background:#171719;
+ border:1px solid #333;
+ border-radius:10px;
+}
+input,textarea{
+ width:100%;
+ padding:13px;
+ margin:8px 0 15px;
+ background:#0c0c0d;
+ color:white;
+ border:1px solid #383838;
+ border-radius:5px;
+}
 textarea{min-height:90px}
 .hidden{display:none}
-.item{padding:14px;background:#222;margin:10px 0;border-radius:6px}
-.item button{margin:7px 5px 0 0}
-#status{color:#aaa;font-size:14px}
+.item{
+ padding:14px;
+ background:#252527;
+ margin:10px 0;
+ border-radius:7px;
+}
+.status{
+ padding:12px;
+ color:#ddd;
+ background:#171719;
+ border-radius:6px;
+ margin:12px 0;
+ overflow-wrap:anywhere;
+}
+footer{
+ padding:30px;
+ background:#080809;
+ color:#777;
+ text-align:center;
+ font-size:13px;
+}
 @media(max-width:600px){
- header{padding:0 5%;height:auto;min-height:70px;flex-wrap:wrap}
- nav{width:100%;justify-content:space-between;padding:12px 0}
+ header{gap:15px;padding:18px}
+ nav{width:100%;justify-content:space-between;gap:8px}
  nav a{font-size:12px}
- .hero{padding:65px 6%}
- .section{padding:35px 5%}
+ .hero{padding:55px 6%}
+ section{padding:35px 5%}
 }
 </style>
 </head>
+
 <body>
+
 <header>
  <div class="logo">MAYCON <span>STORE.</span></div>
  <nav>
@@ -68,225 +141,480 @@ textarea{min-height:90px}
 
 <section class="hero" id="inicio">
  <small>GAMING DIGITAL • PREMIUM EXPERIENCE</small>
- <h1>ELEVE SUA EXPERIÊNCIA <span>GAMER.</span></h1>
- <p>Encontre produtos digitais exclusivos, packs e configurações para levar seu jogo a outro nível.</p>
+ <h1>SUA EXPERIÊNCIA <span>GAMER.</span></h1>
+ <p>Produtos digitais exclusivos para elevar seu jogo a outro nível.</p>
  <a class="btn" href="#produtos">EXPLORAR PRODUTOS</a>
 </section>
 
-<section class="section" id="produtos">
- <div class="heading">
-  <h2>Produtos em destaque</h2>
-  <span>Seleção Maycon Store</span>
- </div>
- <p id="status">Carregando produtos...</p>
+<section id="produtos">
+ <h2>Produtos em destaque</h2>
+ <p style="color:#999">Seleção exclusiva Maycon Store</p>
+ <div id="status" class="status">Conectando à loja...</div>
  <div class="grid" id="lista"></div>
 </section>
 
 <section class="support" id="suporte">
  <h2>Precisa de ajuda?</h2>
  <p>Nosso suporte está disponível para atender você.</p>
- <a class="btn" href="https://wa.me/5522997676868" target="_blank">FALAR COM SUPORTE</a>
+ <a class="btn" href="https://wa.me/5522997676868" target="_blank">
+ FALAR COM SUPORTE
+ </a>
 </section>
 
-<section class="section" id="admin">
+<section id="admin">
  <h2 style="text-align:center">Área administrativa</h2>
+
  <div class="admin" id="login">
   <h3>Acesso do administrador</h3>
-  <input id="email" type="email" placeholder="E-mail">
-  <input id="senha" type="password" placeholder="Senha">
-  <button class="btn" onclick="entrar()">ENTRAR</button>
-  <p id="loginStatus"></p>
+  <input id="email" type="email" placeholder="Seu e-mail">
+  <input id="senha" type="password" placeholder="Sua senha">
+  <button onclick="entrar()">ENTRAR</button>
+  <div id="loginStatus" class="status">Aguardando acesso.</div>
  </div>
 
  <div class="admin hidden" id="painel">
-  <h3>Gerenciar produtos</h3>
+  <h3>Painel administrativo</h3>
   <input id="nome" placeholder="Nome do produto">
-  <textarea id="descricao" placeholder="Descrição"></textarea>
+  <textarea id="descricao" placeholder="Descrição do produto"></textarea>
   <input id="preco" type="number" step="0.01" placeholder="Preço">
   <label>Imagem do produto</label>
   <input id="imagem" type="file" accept="image/*">
-  <button class="btn" onclick="salvar()">SALVAR PRODUTO</button>
-  <button class="btn" style="background:#444" onclick="limpar()">LIMPAR</button>
-  <p id="adminStatus"></p>
+  <button onclick="salvar()">SALVAR PRODUTO</button>
+  <button onclick="limpar()" style="background:#444">LIMPAR</button>
+  <div id="adminStatus" class="status"></div>
   <h3>Produtos cadastrados</h3>
   <div id="gerenciar"></div>
-  <button class="btn" onclick="sair()">SAIR</button>
+  <button onclick="sair()">SAIR</button>
  </div>
 </section>
 
 <footer>
- MAYCON STORE V5 • GAMING DIGITAL<br><br>
- © 2026 Maycon. Todos os direitos reservados.
+ MAYCON STORE V6 • PREMIUM EXPERIENCE<br><br>
+ © 2026 Maycon
 </footer>
 
 <script>
-const URL="https://avnpdopyctkrlrulxyop.supabase.co";
-const KEY="sb_publishable_J9_2S8e4wAh2mPnfrQEctQ_UVx_PGSc";
-const ADMIN="982bf020-ee52-4ff1-a005-489ccdd0a789";
-const db=window.supabase.createClient(URL,KEY);
-let usuario=null,editando=null;
+const SUPABASE_URL =
+"https://avnpdopyctkrlrulxyop.supabase.co";
 
-function esc(v){
- return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const SUPABASE_KEY =
+"sb_publishable_J9_2S8e4wAh2mPnfrQEctQ_UVx_PGSc";
+
+const ADMIN_ID =
+"982bf020-ee52-4ff1-a005-489ccdd0a789";
+
+const db = window.supabase.createClient(
+ SUPABASE_URL,
+ SUPABASE_KEY,
+ {
+  auth:{
+   persistSession:true,
+   autoRefreshToken:true,
+   detectSessionInUrl:true
+  },
+  global:{
+   fetch:(url,options={})=>{
+    const controller=new AbortController();
+    const timeout=setTimeout(()=>controller.abort(),15000);
+
+    return fetch(url,{
+     ...options,
+     signal:controller.signal
+    }).finally(()=>clearTimeout(timeout));
+   }
+  }
+ }
+);
+
+let usuario=null;
+let editando=null;
+
+function mensagem(id,texto){
+ document.getElementById(id).textContent=texto;
 }
 
 async function carregar(){
- const {data,error}=await db.from("products").select("*").order("created_at",{ascending:false});
- if(error){document.getElementById("status").textContent="Erro: "+error.message;return}
- const lista=document.getElementById("lista");
- lista.innerHTML="";
- document.getElementById("status").textContent=data.length?"":"Nenhum produto disponível.";
- data.forEach(p=>{
-  const card=document.createElement("article");
-  card.className="card";
-  if(p.image_url){
-   const img=document.createElement("img");
-   img.src=p.image_url;
-   img.alt=p.name;
-   card.appendChild(img);
-  }
-  const content=document.createElement("div");
-  content.className="content";
-  const title=document.createElement("h3");
-  title.textContent=p.name;
-  const desc=document.createElement("p");
-  desc.textContent=p.description;
-  const price=document.createElement("div");
-  price.className="price";
-  price.textContent="R$ "+Number(p.price).toFixed(2).replace(".",",");
-  const buy=document.createElement("button");
-  buy.className="buy";
-  buy.textContent="SOLICITAR COMPRA";
-  buy.onclick=()=>comprar(p);
-  content.append(title,desc,price,buy);
-  card.appendChild(content);
-  lista.appendChild(card);
- });
- if(usuario)gerenciar(data);
-}
 
-function comprar(p){
- const msg=`Olá! Tenho interesse em ${p.name}, no valor de R$ ${Number(p.price).toFixed(2).replace(".",",")}.`;
- window.open("https://wa.me/5522997676868?text="+encodeURIComponent(msg),"_blank");
+ const status=document.getElementById("status");
+ const lista=document.getElementById("lista");
+
+ status.textContent="Conectando ao banco de dados...";
+ lista.innerHTML="";
+
+ try{
+
+  const {data,error}=await db
+   .from("products")
+   .select("*")
+   .order("created_at",{ascending:false});
+
+  if(error)throw error;
+
+  if(!data.length){
+   status.textContent="Nenhum produto cadastrado ainda.";
+   return;
+  }
+
+  status.textContent="";
+
+  data.forEach(p=>{
+
+   const card=document.createElement("div");
+   card.className="card";
+
+   if(p.image_url){
+    const img=document.createElement("img");
+    img.src=p.image_url;
+    img.alt=p.name;
+    card.appendChild(img);
+   }
+
+   const content=document.createElement("div");
+   content.className="content";
+
+   const nome=document.createElement("h3");
+   nome.textContent=p.name;
+
+   const descricao=document.createElement("p");
+   descricao.textContent=p.description;
+
+   const preco=document.createElement("div");
+   preco.className="price";
+   preco.textContent="R$ "+Number(p.price).toFixed(2).replace(".",",");
+
+   const botao=document.createElement("button");
+   botao.className="buy";
+   botao.textContent="SOLICITAR COMPRA";
+
+   botao.onclick=()=>comprar(p);
+
+   content.append(nome,descricao,preco,botao);
+   card.appendChild(content);
+   lista.appendChild(card);
+
+  });
+
+  if(usuario)gerenciar(data);
+
+ }catch(error){
+
+  console.error("Erro ao carregar:",error);
+
+  status.textContent=
+   "Erro na conexão: "+(error.message||"Verifique sua internet.");
+
+ }
 }
 
 async function entrar(){
- const status=document.getElementById("loginStatus");
- status.textContent="Verificando...";
- const {data,error}=await db.auth.signInWithPassword({
-  email:document.getElementById("email").value,
-  password:document.getElementById("senha").value
- });
- if(error){status.textContent=error.message;return}
- if(data.user.id!==ADMIN){
-  await db.auth.signOut();
-  status.textContent="Acesso não autorizado.";
+
+ const email=document.getElementById("email").value.trim();
+ const senha=document.getElementById("senha").value;
+
+ if(!email||!senha){
+  mensagem("loginStatus","Preencha seu e-mail e senha.");
   return;
  }
- usuario=data.user;
- document.getElementById("login").classList.add("hidden");
- document.getElementById("painel").classList.remove("hidden");
- carregar();
+
+ const botao=document.querySelector("#login button");
+ botao.disabled=true;
+ botao.textContent="VERIFICANDO...";
+
+ mensagem("loginStatus","Conectando ao Supabase...");
+
+ try{
+
+  const {data,error}=await db.auth.signInWithPassword({
+   email:email,
+   password:senha
+  });
+
+  if(error)throw error;
+
+  if(data.user.id!==ADMIN_ID){
+   await db.auth.signOut();
+   throw new Error("Esta conta não possui autorização de administrador.");
+  }
+
+  usuario=data.user;
+
+  document.getElementById("login").classList.add("hidden");
+  document.getElementById("painel").classList.remove("hidden");
+
+  mensagem("adminStatus","Administrador conectado!");
+
+  await carregar();
+
+ }catch(error){
+
+  mensagem("loginStatus","Erro: "+error.message);
+
+ }finally{
+
+  botao.disabled=false;
+  botao.textContent="ENTRAR";
+
+ }
 }
 
-async function sair(){
- await db.auth.signOut();
- usuario=null;
- document.getElementById("painel").classList.add("hidden");
- document.getElementById("login").classList.remove("hidden");
+function comprar(p){
+
+ const texto=
+ "Olá! Quero comprar "+p.name+
+ " por R$ "+Number(p.price).toFixed(2).replace(".",",");
+
+ window.open(
+  "https://wa.me/5522997676868?text="+encodeURIComponent(texto),
+  "_blank"
+ );
+
 }
+</script>
 
 async function salvar(){
- if(!usuario||usuario.id!==ADMIN)return;
+
+ if(!usuario||usuario.id!==ADMIN_ID){
+  mensagem("adminStatus","Acesso não autorizado.");
+  return;
+ }
+
  const nome=document.getElementById("nome").value.trim();
  const descricao=document.getElementById("descricao").value.trim();
  const preco=Number(document.getElementById("preco").value);
  const arquivo=document.getElementById("imagem").files[0];
+
  const status=document.getElementById("adminStatus");
+
  if(!nome||!descricao||!Number.isFinite(preco)||preco<=0){
-  status.textContent="Preencha nome, descrição e preço corretamente.";return;
+  status.textContent="Preencha todos os campos corretamente.";
+  return;
  }
- status.textContent="Salvando...";
- let imagemURL=null;
- if(editando){
-  const {data}=await db.from("products").select("image_url").eq("id",editando).single();
-  imagemURL=data?.image_url||null;
+
+ status.textContent="Salvando produto...";
+
+ try{
+
+  let imagemURL=null;
+
+  if(editando){
+
+   const {data,error}=await db
+    .from("products")
+    .select("image_url")
+    .eq("id",editando)
+    .single();
+
+   if(error)throw error;
+
+   imagemURL=data.image_url;
+  }
+
+  if(arquivo){
+
+   if(arquivo.size>5*1024*1024){
+    throw new Error("A imagem deve ter no máximo 5 MB.");
+   }
+
+   const extensao=arquivo.name.split(".").pop().toLowerCase();
+
+   if(!["jpg","jpeg","png","webp"].includes(extensao)){
+    throw new Error("Formato de imagem inválido.");
+   }
+
+   const caminho=crypto.randomUUID()+"."+extensao;
+
+   const {error:uploadError}=await db.storage
+    .from("product-images")
+    .upload(caminho,arquivo);
+
+   if(uploadError)throw uploadError;
+
+   const resultado=db.storage
+    .from("product-images")
+    .getPublicUrl(caminho);
+
+   imagemURL=resultado.data.publicUrl;
+  }
+
+  const produto={
+   name:nome,
+   description:descricao,
+   price:preco,
+   image_url:imagemURL
+  };
+
+  let resultado;
+
+  if(editando){
+
+   resultado=await db
+    .from("products")
+    .update(produto)
+    .eq("id",editando);
+
+  }else{
+
+   resultado=await db
+    .from("products")
+    .insert(produto);
+
+  }
+
+  if(resultado.error)throw resultado.error;
+
+  status.textContent="Produto salvo com sucesso!";
+
+  limpar();
+  await carregar();
+
+ }catch(error){
+
+  status.textContent="Erro: "+error.message;
+
  }
- if(arquivo){
-  if(arquivo.size>5*1024*1024){status.textContent="Imagem maior que 5 MB.";return}
-  const ext=arquivo.name.split(".").pop().toLowerCase();
-  if(!["jpg","jpeg","png","webp"].includes(ext)){status.textContent="Formato de imagem inválido.";return}
-  const caminho=crypto.randomUUID()+"."+ext;
-  const {error}=await db.storage.from("product-images").upload(caminho,arquivo);
-  if(error){status.textContent=error.message;return}
-  imagemURL=db.storage.from("product-images").getPublicUrl(caminho).data.publicUrl;
- }
- const produto={name:nome,description:descricao,price:preco,image_url:imagemURL};
- const result=editando
-  ?await db.from("products").update(produto).eq("id",editando)
-  :await db.from("products").insert(produto);
- if(result.error){status.textContent=result.error.message;return}
- status.textContent="Produto salvo com sucesso!";
- limpar();
- carregar();
+
 }
 
 function limpar(){
+
  editando=null;
- ["nome","descricao","preco","imagem"].forEach(id=>document.getElementById(id).value="");
+
+ document.getElementById("nome").value="";
+ document.getElementById("descricao").value="";
+ document.getElementById("preco").value="";
+ document.getElementById("imagem").value="";
+
 }
 
 function editar(p){
+
+ if(!usuario||usuario.id!==ADMIN_ID)return;
+
  editando=p.id;
+
  document.getElementById("nome").value=p.name;
  document.getElementById("descricao").value=p.description;
  document.getElementById("preco").value=p.price;
- document.getElementById("adminStatus").textContent="Editando: "+p.name;
+
+ mensagem("adminStatus","Editando produto: "+p.name);
+
  document.getElementById("admin").scrollIntoView();
+
 }
 
 async function excluir(id){
- if(!usuario||usuario.id!==ADMIN)return;
- if(!confirm("Deseja excluir este produto?"))return;
- const {error}=await db.from("products").delete().eq("id",id);
- if(error){alert(error.message);return}
- carregar();
+
+ if(!usuario||usuario.id!==ADMIN_ID)return;
+
+ if(!confirm("Deseja realmente excluir este produto?"))return;
+
+ try{
+
+  const {error}=await db
+   .from("products")
+   .delete()
+   .eq("id",id);
+
+  if(error)throw error;
+
+  mensagem("adminStatus","Produto excluído com sucesso!");
+
+  await carregar();
+
+ }catch(error){
+
+  mensagem("adminStatus","Erro: "+error.message);
+
+ }
+
 }
 
 function gerenciar(produtos){
+
  const area=document.getElementById("gerenciar");
+
  area.innerHTML="";
+
  produtos.forEach(p=>{
-  const div=document.createElement("div");
-  div.className="item";
+
+  const item=document.createElement("div");
+  item.className="item";
+
   const nome=document.createElement("b");
   nome.textContent=p.name;
-  const edit=document.createElement("button");
-  edit.className="btn";
-  edit.textContent="EDITAR";
-  edit.onclick=()=>editar(p);
-  const del=document.createElement("button");
-  del.className="btn";
-  del.style.background="#444";
-  del.textContent="EXCLUIR";
-  del.onclick=()=>excluir(p.id);
-  div.append(nome,document.createElement("br"),edit,del);
-  area.appendChild(div);
+
+  const preco=document.createElement("p");
+  preco.textContent="R$ "+Number(p.price).toFixed(2).replace(".",",");
+
+  const editarBotao=document.createElement("button");
+  editarBotao.textContent="EDITAR";
+  editarBotao.onclick=()=>editar(p);
+
+  const excluirBotao=document.createElement("button");
+  excluirBotao.textContent="EXCLUIR";
+  excluirBotao.style.background="#444";
+  excluirBotao.onclick=()=>excluir(p.id);
+
+  item.append(nome,preco,editarBotao,excluirBotao);
+
+  area.appendChild(item);
+
  });
+
+}
+
+async function sair(){
+
+ await db.auth.signOut();
+
+ usuario=null;
+
+ document.getElementById("painel").classList.add("hidden");
+ document.getElementById("login").classList.remove("hidden");
+
+ mensagem("loginStatus","Você saiu da conta.");
+
 }
 
 async function iniciar(){
- const {data}=await db.auth.getSession();
- if(data.session&&data.session.user.id===ADMIN){
-  usuario=data.session.user;
-  document.getElementById("login").classList.add("hidden");
-  document.getElementById("painel").classList.remove("hidden");
- }else if(data.session){
-  await db.auth.signOut();
+
+ mensagem("status","Verificando conexão com Supabase...");
+
+ try{
+
+  const {data,error}=await db.auth.getSession();
+
+  if(error)throw error;
+
+  if(data.session){
+
+   if(data.session.user.id===ADMIN_ID){
+
+    usuario=data.session.user;
+
+    document.getElementById("login").classList.add("hidden");
+    document.getElementById("painel").classList.remove("hidden");
+
+   }else{
+
+    await db.auth.signOut();
+
+   }
+
+  }
+
+  await carregar();
+
+ }catch(error){
+
+  mensagem("status","Erro de inicialização: "+error.message);
+
  }
- carregar();
+
 }
+
 iniciar();
 </script>
+
 </body>
 </html>
