@@ -1,67 +1,146 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#090909">
-<title>MAYCON STORE</title>
+<title>MAYCON STORE V4</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#080808;color:white;font-family:'Rajdhani',Arial,sans-serif;font-size:18px}
-header{text-align:center;padding:30px 15px;background:radial-gradient(circle at top,#721010,#111 70%);border-bottom:2px solid #ff2525}
-.logo{font-family:Orbitron,sans-serif;font-size:clamp(25px,6vw,42px);margin:0;text-shadow:0 0 15px red}
-.logo span{color:#ff2525}
-header p{color:#bbb;letter-spacing:2px}
-nav{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:20px}
-nav a{color:white;text-decoration:none;border:1px solid #444;padding:8px 15px;border-radius:5px}
-nav a:hover{border-color:red}
-main{max-width:1100px;margin:auto;padding:20px 15px}
-.hero{padding:35px 22px;border:1px solid #641919;border-radius:12px;background:linear-gradient(120deg,#211010,#101010);margin:15px 0 35px}
-.hero small{color:#ff2525;font-family:Orbitron,sans-serif;letter-spacing:3px}
-.hero h2{font-family:Orbitron,sans-serif;font-size:clamp(24px,5vw,38px)}
-.hero h2 span{color:#ff2525}
-.hero p{color:#bbb;line-height:1.5}
-.hero a{display:inline-block;background:#e51b1b;color:white;text-decoration:none;padding:12px 20px;border-radius:6px;font-weight:bold}
-.section-title{font-family:Orbitron,sans-serif;border-left:4px solid red;padding-left:12px;font-size:20px}
-.status{color:#aaa}
-.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
-.product{background:#151515;border:1px solid #333;border-radius:12px;padding:12px;transition:.2s}
-.product:hover{border-color:red;transform:translateY(-4px)}
-.product img{width:100%;height:180px;object-fit:contain;background:#090909;border-radius:7px}
-.product h3{text-align:center;color:#ff4545;font-family:Orbitron,sans-serif;font-size:15px}
-.description{color:#bbb;white-space:pre-wrap;min-height:50px}
-.price{background:#290c0c;border:1px solid #a92020;color:#ff5555;text-align:center;padding:10px;border-radius:6px;font-family:Orbitron,sans-serif;font-weight:bold}
-button{border:0;border-radius:6px;padding:11px 15px;font-weight:bold;cursor:pointer}
-.buy{width:100%;background:linear-gradient(100deg,#b90000,#ff2929);color:white;margin-top:10px}
-.admin-actions{display:flex;gap:7px;margin-top:10px}
-.admin-actions button{flex:1;background:#444;color:white}
-.admin-actions .del{background:#800000}
-.admin-entry{display:block;margin:35px auto;background:#171717;color:white;border:1px solid #555}
-.admin-area{display:none;background:#151515;border:1px solid #641919;border-radius:12px;padding:20px;margin-top:20px}
-.admin-area.open{display:block}
-.admin-area h2{font-family:Orbitron,sans-serif;color:#ff2525;font-size:19px}
-input,textarea{width:100%;padding:13px;margin:8px 0;background:#090909;border:1px solid #444;border-radius:6px;color:white;font:inherit}
+
+body{
+ margin:0;
+ background:#090909;
+ color:white;
+ font-family:Arial,sans-serif;
+}
+
+header{
+ background:#151515;
+ padding:22px;
+ border-bottom:2px solid #e00000;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ flex-wrap:wrap;
+}
+
+.logo{
+ font-size:25px;
+ font-weight:bold;
+ color:#ff2020;
+}
+
+nav a{
+ color:white;
+ text-decoration:none;
+ margin:8px;
+}
+
+.hero{
+ text-align:center;
+ padding:65px 15px;
+ background:linear-gradient(135deg,#160000,#090909);
+}
+
+.hero h1{
+ font-size:35px;
+}
+
+.hero span{color:#ff2020}
+
+button{
+ background:#e00000;
+ color:white;
+ border:0;
+ padding:12px 18px;
+ border-radius:7px;
+ font-weight:bold;
+ cursor:pointer;
+}
+
+button:hover{background:#a00000}
+
+section{padding:25px 15px}
+
+h2{
+ text-align:center;
+ color:#ff3030;
+}
+
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:18px;
+ max-width:1100px;
+ margin:auto;
+}
+
+.card{
+ background:#171717;
+ border:1px solid #292929;
+ border-radius:12px;
+ overflow:hidden;
+}
+
+.card img{
+ width:100%;
+ height:190px;
+ object-fit:cover;
+ background:#222;
+}
+
+.card-content{padding:15px}
+
+.price{
+ color:#ff3030;
+ font-size:22px;
+ font-weight:bold;
+}
+
+input,textarea{
+ width:100%;
+ padding:13px;
+ margin:7px 0;
+ border-radius:7px;
+ border:1px solid #444;
+ background:#101010;
+ color:white;
+}
+
 textarea{min-height:90px}
-.admin-area button{background:#e51b1b;color:white;margin:5px 3px}
-.admin-area .secondary{background:#444}
-.hidden{display:none!important}
-.preview{max-width:100%;max-height:180px;object-fit:contain}
-footer{text-align:center;background:#111;border-top:1px solid #641919;padding:30px 15px;margin-top:40px;color:#aaa}
-footer strong{color:red;font-family:Orbitron,sans-serif}
-.support{background:#b90000;color:white}
-.version{text-align:center;color:#555;font-size:12px;margin-top:15px}
-@media(max-width:550px){
-.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.product{padding:8px}
-.product img{height:130px}
-.product h3{font-size:12px}
-.description{font-size:15px}
-.price{font-size:16px}
-.buy{font-size:13px;padding:10px 4px}
+
+.admin{
+ max-width:600px;
+ margin:25px auto;
+ background:#171717;
+ padding:20px;
+ border-radius:12px;
+ border:1px solid #e00000;
+}
+
+.hidden{display:none}
+
+.actions{
+ display:flex;
+ gap:8px;
+ margin-top:10px;
+}
+
+footer{
+ text-align:center;
+ padding:30px;
+ background:#151515;
+ margin-top:40px;
+ color:#aaa;
+}
+
+#status{
+ text-align:center;
+ padding:10px;
+ color:#ff5555;
 }
 </style>
 </head>
@@ -69,444 +148,420 @@ footer strong{color:red;font-family:Orbitron,sans-serif}
 <body>
 
 <header>
-<h1 class="logo">MAYCON <span>STORE</span></h1>
-<p>GAMING DIGITAL • PREMIUM EXPERIENCE</p>
-<nav>
-<a href="#inicio">Início</a>
-<a href="#produtos">Produtos</a>
-<a href="#suporte">Suporte</a>
-</nav>
+ <div class="logo">🔥 MAYCON STORE</div>
+ <nav>
+  <a href="#inicio">Início</a>
+  <a href="#produtos">Produtos</a>
+  <a href="#suporte">Suporte</a>
+  <a href="#admin">Admin</a>
+ </nav>
 </header>
 
-<main>
-
-<section class="hero" id="inicio">
-<small>MAYCON STORE V3</small>
-<h2>SUA EXPERIÊNCIA<br><span>GAMER COMEÇA AQUI</span></h2>
-<p>Encontre packs, configurações e produtos digitais para elevar seu jogo a outro nível.</p>
-<a href="#produtos">EXPLORAR PRODUTOS</a>
-</section>
+<div class="hero" id="inicio">
+ <h1>SUA EXPERIÊNCIA<br><span>GAMER COMEÇA AQUI</span></h1>
+ <p>Produtos digitais para elevar seu jogo a outro nível.</p>
+ <a href="#produtos">
+  <button>EXPLORAR PRODUTOS</button>
+ </a>
+</div>
 
 <section id="produtos">
-<h2 class="section-title">🔥 PRODUTOS EM DESTAQUE</h2>
-<p id="status" class="status">Carregando produtos...</p>
-<div id="products" class="products"></div>
+ <h2>🔥 PRODUTOS DISPONÍVEIS</h2>
+ <div id="status">Carregando produtos...</div>
+ <div class="grid" id="lista"></div>
 </section>
 
-<button class="admin-entry" id="adminToggle">🔐 Área do administrador</button>
-
-<section class="admin-area" id="adminArea">
-<h2>PAINEL ADMINISTRATIVO</h2>
-
-<div id="login">
-<p>Entre com sua conta de administrador.</p>
-<input id="email" type="email" placeholder="Seu e-mail">
-<input id="password" type="password" placeholder="Sua senha">
-<button id="loginButton">Entrar</button>
-<p id="loginMessage" class="status"></p>
-</div>
-
-<div id="panel" class="hidden">
-<p>Administrador conectado! 🔥</p>
-
-<label>Foto do produto:</label>
-<input id="photo" type="file" accept="image/*">
-<img id="preview" class="preview hidden" alt="Prévia">
-
-<input id="name" placeholder="Nome do produto">
-<textarea id="description" placeholder="Descrição do produto"></textarea>
-<input id="price" type="number" min="0.01" step="0.01" placeholder="Preço (R$)">
-
-<button id="saveButton">Salvar produto</button>
-<button id="clearButton" class="secondary">Limpar</button>
-<button id="logoutButton" class="secondary">Sair</button>
-<p id="adminMessage" class="status"></p>
-</div>
+<section id="suporte">
+ <h2>🎧 SUPORTE</h2>
+ <center>
+  <p>Precisa de ajuda? Fale diretamente conosco!</p>
+  <a href="https://wa.me/5522997676868" target="_blank">
+   <button>FALAR COM SUPORTE</button>
+  </a>
+ </center>
 </section>
 
-</main>
+<section id="admin">
+ <h2>🔐 ÁREA DO ADMINISTRADOR</h2>
 
-<footer id="suporte">
-<p><strong>MAYCON STORE</strong></p>
-<p>© 2026 Maycon Store - Todos os direitos reservados.</p>
-<p>Precisa de ajuda? Fale com nosso suporte.</p>
-<button class="support" id="supportButton">Falar com suporte</button>
-<p class="version">MAYCON STORE • VERSÃO 3.0</p>
+ <div class="admin" id="login">
+  <h3>Entrar no painel</h3>
+  <input id="email" type="email" placeholder="Seu e-mail">
+  <input id="senha" type="password" placeholder="Sua senha">
+  <button onclick="entrar()">ENTRAR</button>
+  <p id="loginStatus"></p>
+ </div>
+
+ <div class="admin hidden" id="painel">
+  <h3>PAINEL ADMINISTRATIVO</h3>
+
+  <p>Adicionar ou editar produtos</p>
+
+  <input id="nome" placeholder="Nome do produto">
+
+  <textarea id="descricao"
+  placeholder="Descrição do produto"></textarea>
+
+  <input id="preco" type="number"
+  step="0.01" placeholder="Preço em R$">
+
+  <label>Imagem do produto:</label>
+  <input id="imagem" type="file" accept="image/*">
+
+  <button onclick="salvar()">SALVAR PRODUTO</button>
+  <button onclick="limpar()" style="background:#444">
+   LIMPAR
+  </button>
+
+  <p id="adminStatus"></p>
+
+  <h3>Gerenciar produtos</h3>
+  <div id="gerenciar"></div>
+
+  <br>
+  <button onclick="sair()">SAIR DA CONTA</button>
+ </div>
+</section>
+
+<footer>
+ MAYCON STORE V4<br>
+ GAMING DIGITAL • PREMIUM EXPERIENCE<br><br>
+ © 2026 Maycon
 </footer>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <script>
-const SUPABASE_URL = "https://avnpdopyctkrlrulxyop.supabase.co";
-const SUPABASE_KEY = "sb_publishable_J9_2S8e4wAh2mPnfrQEctQ_UXv_PGSc";
-const ADMIN_UID = "982bf020-ee52-4ff1-a005-489ccdd0a789";
-const WHATSAPP = "5522997676868";
+const SUPABASE_URL =
+"https://avnpdopyctkrlrulxyop.supabase.co";
+
+const SUPABASE_KEY =
+"sb_publishable_J9_2S8e4wAh2mPnfrQEctQ_UVx_PGSc";
+
+const ADMIN_ID =
+"982bf020-ee52-4ff1-a005-489ccdd0a789";
 
 const db = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
+ SUPABASE_URL,
+ SUPABASE_KEY
 );
 
-let products = [];
-let isAdmin = false;
-let editingId = null;
-let oldImage = null;
+let editando = null;
+let usuario = null;
 
-function safe(value){
-  return String(value ?? "").replace(/[&<>"']/g,c=>({
-    "&":"&amp;","<":"&lt;",">":"&gt;",
-    '"':"&quot;","'":"&#39;"
-  }[c]));
+function escapar(texto){
+ return String(texto ?? "").replace(/[&<>"']/g, c => ({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
+ }[c]));
 }
 
-function money(value){
-  return Number(value).toLocaleString("pt-BR",{
-    style:"currency",currency:"BRL"
-  });
+async function carregar(){
+
+ const {data,error} = await db
+ .from("products")
+ .select("*")
+ .order("created_at",{ascending:false});
+
+ const lista = document.getElementById("lista");
+
+ if(error){
+  document.getElementById("status").innerText =
+  "Erro ao carregar: " + error.message;
+  return;
+ }
+
+ document.getElementById("status").innerText =
+ data.length ? "" : "Nenhum produto cadastrado.";
+
+ lista.innerHTML = "";
+
+ data.forEach(p => {
+
+  lista.innerHTML += `
+   <div class="card">
+    <img src="${escapar(p.image_url || '')}"
+    onerror="this.style.display='none'"
+    alt="Produto">
+
+    <div class="card-content">
+     <h3>${escapar(p.name)}</h3>
+     <p>${escapar(p.description)}</p>
+     <div class="price">
+      R$ ${Number(p.price).toFixed(2).replace(".",",")}
+     </div>
+
+     <br>
+
+     <button onclick="comprar(
+      '${encodeURIComponent(p.name)}',
+      '${Number(p.price)}'
+     )">
+      COMPRAR AGORA
+     </button>
+    </div>
+   </div>
+  `;
+ });
+
+ if(usuario) gerenciar(data);
 }
 
-function openWhatsApp(message){
-  const url = "https://wa.me/" + WHATSAPP +
-    "?text=" + encodeURIComponent(message);
+function comprar(nome,preco){
 
-  window.location.href = url;
+ const produto = decodeURIComponent(nome);
+
+ const mensagem =
+ `Olá! Quero comprar o produto ${produto} por R$ ${Number(preco).toFixed(2).replace(".",",")}.`;
+
+ window.open(
+  "https://wa.me/5522997676868?text=" +
+  encodeURIComponent(mensagem),
+  "_blank"
+ );
 }
 
-/* NOVO SISTEMA DE PEDIDOS V3 */
-function buy(id){
-  const product = products.find(
-    p => String(p.id) === String(id)
-  );
+async function entrar(){
 
-  if(!product){
-    alert("Produto não encontrado.");
-    return;
+ const email = document.getElementById("email").value;
+ const senha = document.getElementById("senha").value;
+
+ const status = document.getElementById("loginStatus");
+
+ status.innerText = "Entrando...";
+
+ const {data,error} = await db.auth.signInWithPassword({
+  email,
+  password:senha
+ });
+
+ if(error){
+  status.innerText = error.message;
+  return;
+ }
+
+ if(data.user.id !== ADMIN_ID){
+
+  await db.auth.signOut();
+
+  status.innerText = "Acesso não autorizado.";
+  return;
+ }
+
+ usuario = data.user;
+
+ mostrarPainel();
+}
+
+function mostrarPainel(){
+
+ document.getElementById("login").classList.add("hidden");
+ document.getElementById("painel").classList.remove("hidden");
+
+ carregar();
+}
+
+async function sair(){
+
+ await db.auth.signOut();
+
+ usuario = null;
+
+ document.getElementById("painel").classList.add("hidden");
+ document.getElementById("login").classList.remove("hidden");
+
+}
+
+async function salvar(){
+
+ if(!usuario || usuario.id !== ADMIN_ID) return;
+
+ const nome = document.getElementById("nome").value.trim();
+ const descricao = document.getElementById("descricao").value.trim();
+ const preco = Number(document.getElementById("preco").value);
+ const arquivo = document.getElementById("imagem").files[0];
+
+ const status = document.getElementById("adminStatus");
+
+ if(!nome || !descricao || !Number.isFinite(preco) || preco <= 0){
+  status.innerText = "Preencha todos os campos corretamente.";
+  return;
+ }
+
+ status.innerText = "Salvando...";
+
+ let imagemURL = null;
+
+ if(editando){
+  const {data} = await db
+   .from("products")
+   .select("image_url")
+   .eq("id",editando)
+   .single();
+
+  imagemURL = data?.image_url || null;
+ }
+
+ if(arquivo){
+
+  if(arquivo.size > 5 * 1024 * 1024){
+   status.innerText = "Imagem maior que 5 MB.";
+   return;
   }
 
-  const customerName = prompt(
-    "MAYCON STORE\n\nDigite seu nome para fazer o pedido:"
-  );
+  const extensao = arquivo.name.split(".").pop();
+  const caminho = Date.now() + "." + extensao;
 
-  if(customerName === null) return;
+  const {error:uploadError} = await db.storage
+   .from("product-images")
+   .upload(caminho,arquivo,{upsert:true});
 
-  if(!customerName.trim()){
-    alert("Digite seu nome para continuar.");
-    return;
+  if(uploadError){
+   status.innerText = "Erro na imagem: " + uploadError.message;
+   return;
   }
 
-  const orderId = "MS-" +
-    Date.now().toString().slice(-8);
+  const {data:urlData} = db.storage
+   .from("product-images")
+   .getPublicUrl(caminho);
 
-  const message = [
-    "🔥 NOVO PEDIDO - MAYCON STORE 🔥",
-    "",
-    "🧾 Número do pedido: " + orderId,
-    "👤 Cliente: " + customerName.trim(),
-    "🎮 Produto: " + product.name,
-    "💰 Valor: " + money(product.price),
-    "",
-    "Olá! Gostaria de finalizar este pedido.",
-    "Por favor, envie as instruções para pagamento via Pix.",
-    "",
-    "Pedido gerado pelo site MAYCON STORE V3."
-  ].join("\n");
+  imagemURL = urlData.publicUrl;
+ }
 
-  openWhatsApp(message);
+ const produto = {
+  name:nome,
+  description:descricao,
+  price:preco,
+  image_url:imagemURL
+ };
+
+ let resultado;
+
+ if(editando){
+
+  resultado = await db
+   .from("products")
+   .update(produto)
+   .eq("id",editando);
+
+ }else{
+
+  resultado = await db
+   .from("products")
+   .insert(produto);
+ }
+
+ if(resultado.error){
+  status.innerText = resultado.error.message;
+  return;
+ }
+
+ status.innerText = "Produto salvo com sucesso!";
+
+ limpar();
+ carregar();
 }
 
-function support(){
-  openWhatsApp(
-    "Olá! Preciso de ajuda com a Maycon Store."
-  );
+function editar(p){
+
+ editando = p.id;
+
+ document.getElementById("nome").value = p.name;
+ document.getElementById("descricao").value = p.description;
+ document.getElementById("preco").value = p.price;
+
+ document.getElementById("adminStatus").innerText =
+ "Editando: " + p.name;
+
+ window.location.hash = "admin";
 }
 
-function render(){
-  const container = document.getElementById("products");
-  const status = document.getElementById("status");
+function limpar(){
 
-  status.textContent = products.length
-    ? products.length + " produto(s) disponível(is)."
-    : "Nenhum produto cadastrado ainda.";
+ editando = null;
 
-  container.innerHTML = products.map(p => `
-    <article class="product">
-      ${p.image_url
-        ? `<img src="${safe(p.image_url)}" alt="${safe(p.name)}">`
-        : `<div style="height:140px;display:grid;place-items:center">🎮 Produto digital</div>`
-      }
-
-      <h3>${safe(p.name)}</h3>
-      <div class="description">${safe(p.description)}</div>
-      <div class="price">${money(p.price)}</div>
-
-      <button class="buy" data-action="buy" data-id="${safe(p.id)}">
-        COMPRAR AGORA
-      </button>
-
-      ${isAdmin ? `
-        <div class="admin-actions">
-          <button data-action="edit" data-id="${safe(p.id)}">Editar</button>
-          <button class="del" data-action="delete" data-id="${safe(p.id)}">Excluir</button>
-        </div>
-      ` : ""}
-    </article>
-  `).join("");
+ document.getElementById("nome").value = "";
+ document.getElementById("descricao").value = "";
+ document.getElementById("preco").value = "";
+ document.getElementById("imagem").value = "";
 }
 
-async function loadProducts(){
-  const status = document.getElementById("status");
-  status.textContent = "Carregando produtos...";
+async function excluir(id){
 
-  const {data,error} = await db
-    .from("products")
-    .select("*")
-    .order("created_at",{ascending:false});
+ if(!usuario || usuario.id !== ADMIN_ID) return;
 
-  if(error){
-    status.textContent = "Erro ao carregar: " + error.message;
-    return;
-  }
+ if(!confirm("Deseja realmente excluir este produto?")) return;
 
-  products = data || [];
-  render();
+ const {error} = await db
+  .from("products")
+  .delete()
+  .eq("id",id);
+
+ if(error){
+  alert(error.message);
+  return;
+ }
+
+ alert("Produto excluído!");
+
+ carregar();
 }
 
-async function checkUser(user){
-  isAdmin = !!user && user.id === ADMIN_UID;
+function gerenciar(produtos){
 
-  document.getElementById("login").classList.toggle("hidden",isAdmin);
-  document.getElementById("panel").classList.toggle("hidden",!isAdmin);
+ const area = document.getElementById("gerenciar");
 
-  render();
+ area.innerHTML = "";
+
+ produtos.forEach(p=>{
+
+  const item = document.createElement("div");
+
+  item.style.cssText =
+   "background:#252525;padding:12px;margin:10px 0;border-radius:8px";
+
+  const titulo = document.createElement("b");
+  titulo.textContent = p.name;
+
+  const preco = document.createElement("p");
+  preco.textContent = "R$ " + Number(p.price).toFixed(2);
+
+  const editarBtn = document.createElement("button");
+  editarBtn.textContent = "EDITAR";
+  editarBtn.onclick = ()=>editar(p);
+
+  const excluirBtn = document.createElement("button");
+  excluirBtn.textContent = "EXCLUIR";
+  excluirBtn.style.background = "#444";
+  excluirBtn.style.marginLeft = "8px";
+  excluirBtn.onclick = ()=>excluir(p.id);
+
+  item.append(titulo,preco,editarBtn,excluirBtn);
+
+  area.appendChild(item);
+ });
 }
 
-async function login(){
-  const email = document.getElementById("email").value.trim();
-  const password = document.getElementById("password").value;
-  const message = document.getElementById("loginMessage");
+async function iniciar(){
 
-  if(!email || !password){
-    message.textContent = "Preencha e-mail e senha.";
-    return;
-  }
+ const {data} = await db.auth.getSession();
 
-  message.textContent = "Entrando...";
+ if(data.session){
 
-  const {data,error} = await db.auth.signInWithPassword({
-    email,password
-  });
-
-  if(error){
-    message.textContent = "Erro: " + error.message;
-    return;
-  }
-
-  if(data.user.id !== ADMIN_UID){
-    await db.auth.signOut();
-    message.textContent = "Conta sem permissão de administrador.";
-    return;
-  }
-
-  await checkUser(data.user);
-  message.textContent = "Acesso autorizado!";
-}
-
-async function logout(){
-  const {error} = await db.auth.signOut();
-
-  if(error){
-    document.getElementById("adminMessage").textContent = error.message;
-    return;
-  }
-
-  isAdmin = false;
-  clearForm();
-  await checkUser(null);
-}
-
-function clearForm(){
-  editingId = null;
-  oldImage = null;
-
-  document.getElementById("name").value = "";
-  document.getElementById("description").value = "";
-  document.getElementById("price").value = "";
-  document.getElementById("photo").value = "";
-
-  document.getElementById("preview").src = "";
-  document.getElementById("preview").classList.add("hidden");
-}
-
-function editProduct(id){
-  if(!isAdmin)return;
-
-  const p = products.find(
-    item => String(item.id) === String(id)
-  );
-
-  if(!p)return;
-
-  editingId = id;
-  oldImage = p.image_url || null;
-
-  document.getElementById("name").value = p.name || "";
-  document.getElementById("description").value = p.description || "";
-  document.getElementById("price").value = p.price || "";
-
-  const preview = document.getElementById("preview");
-  preview.src = oldImage || "";
-  preview.classList.toggle("hidden",!oldImage);
-
-  document.getElementById("adminArea").scrollIntoView({
-    behavior:"smooth"
-  });
-}
-
-async function saveProduct(){
-  if(!isAdmin)return;
-
-  const name = document.getElementById("name").value.trim();
-  const description = document.getElementById("description").value.trim();
-  const price = Number(document.getElementById("price").value);
-  const file = document.getElementById("photo").files[0];
-  const message = document.getElementById("adminMessage");
-
-  if(!name || !description || !Number.isFinite(price) || price <= 0){
-    message.textContent = "Preencha todos os campos corretamente.";
-    return;
-  }
-
-  message.textContent = "Salvando produto...";
-
-  let image_url = oldImage;
-
-  if(file){
-    if(!file.type.startsWith("image/") ||
-       file.size > 5 * 1024 * 1024){
-      message.textContent = "Escolha uma imagem válida de até 5 MB.";
-      return;
-    }
-
-    const extension = file.name.split(".").pop().toLowerCase();
-    const path = crypto.randomUUID() + "." + extension;
-
-    const {error:uploadError} = await db.storage
-      .from("product-images")
-      .upload(path,file,{
-        upsert:false,
-        contentType:file.type
-      });
-
-    if(uploadError){
-      message.textContent = "Erro na foto: " + uploadError.message;
-      return;
-    }
-
-    const {data:urlData} = db.storage
-      .from("product-images")
-      .getPublicUrl(path);
-
-    image_url = urlData.publicUrl;
-  }
-
-  const product = {name,description,price,image_url};
-
-  let result;
-
-  if(editingId){
-    result = await db.from("products")
-      .update(product)
-      .eq("id",editingId);
+  if(data.session.user.id === ADMIN_ID){
+   usuario = data.session.user;
+   mostrarPainel();
   }else{
-    result = await db.from("products")
-      .insert(product);
+   await db.auth.signOut();
   }
+ }
 
-  if(result.error){
-    message.textContent = "Erro: " + result.error.message;
-    return;
-  }
-
-  clearForm();
-  await loadProducts();
-  message.textContent = "Produto salvo com sucesso!";
+ carregar();
 }
 
-async function removeProduct(id){
-  if(!isAdmin)return;
+iniciar();
 
-  if(!confirm("Deseja realmente excluir este produto?"))return;
-
-  const {error} = await db.from("products")
-    .delete()
-    .eq("id",id);
-
-  if(error){
-    alert("Erro: " + error.message);
-    return;
-  }
-
-  await loadProducts();
-}
-
-document.getElementById("products").addEventListener("click",event=>{
-  const button = event.target.closest("button[data-action]");
-  if(!button)return;
-
-  const id = button.dataset.id;
-  const action = button.dataset.action;
-
-  if(action === "buy")buy(id);
-  if(action === "edit")editProduct(id);
-  if(action === "delete")removeProduct(id);
-});
-
-document.getElementById("adminToggle").addEventListener("click",()=>{
-  const area = document.getElementById("adminArea");
-  area.classList.toggle("open");
-  area.scrollIntoView({behavior:"smooth"});
-});
-
-document.getElementById("loginButton").addEventListener("click",login);
-document.getElementById("saveButton").addEventListener("click",saveProduct);
-document.getElementById("clearButton").addEventListener("click",clearForm);
-document.getElementById("logoutButton").addEventListener("click",logout);
-document.getElementById("supportButton").addEventListener("click",support);
-
-document.getElementById("photo").addEventListener("change",function(){
-  const file = this.files[0];
-  if(!file)return;
-
-  if(!file.type.startsWith("image/") ||
-     file.size > 5 * 1024 * 1024){
-    alert("Imagem inválida ou maior que 5 MB.");
-    this.value = "";
-    return;
-  }
-
-  const preview = document.getElementById("preview");
-  preview.src = URL.createObjectURL(file);
-  preview.classList.remove("hidden");
-});
-
-db.auth.onAuthStateChange((event,session)=>{
-  checkUser(session?.user || null);
-});
-
-async function start(){
-  const {data,error} = await db.auth.getSession();
-
-  if(error){
-    document.getElementById("status").textContent =
-      "Erro de conexão: " + error.message;
-    return;
-  }
-
-  await checkUser(data.session?.user || null);
-  await loadProducts();
-}
-
-start();
 </script>
 
 </body>
