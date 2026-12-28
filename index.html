@@ -14,10 +14,11 @@ main{padding:18px;max-width:900px;margin:auto}
 h2{color:#ff3333}
 .products{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
 .product{background:#151515;border:1px solid #383838;border-radius:14px;padding:16px}
-.product-name{background:#211010;border:1px solid #e32626;border-radius:9px;padding:13px;margin-bottom:12px}
+.product img{width:100%;height:180px;object-fit:contain;background:#101010;border-radius:10px}
+.product-name{background:#211010;border:1px solid #e32626;border-radius:9px;padding:13px;margin:12px 0}
 .product-name h3{margin:0;color:#ff3939;text-align:center}
-.product-description{background:#202020;border:1px solid #444;border-radius:9px;padding:13px;margin-bottom:14px;color:#ddd;line-height:1.5;min-height:65px;overflow-wrap:anywhere}
-.price{font-size:25px;color:#ff3333;font-weight:bold;margin:12px 0}
+.product-description{background:#202020;border:1px solid #444;border-radius:9px;padding:13px;margin-bottom:14px;color:#ddd;line-height:1.5;overflow-wrap:anywhere}
+.price{background:#351010;border:2px solid #e32626;border-radius:10px;padding:13px;text-align:center;color:#ff3939;font-size:25px;font-weight:bold;margin:12px 0}
 button{background:#e32626;color:white;border:0;padding:12px 15px;border-radius:7px;font-weight:bold;cursor:pointer;margin:4px}
 input,textarea{width:100%;padding:12px;margin:7px 0;background:#222;color:white;border:1px solid #555;border-radius:6px}
 textarea{min-height:90px}
@@ -51,12 +52,20 @@ footer{text-align:center;color:#888;padding:25px}
 
 <div id="panel" class="hidden">
 <p>Administrador conectado!</p>
+
+<label>Foto do produto:</label>
+<input id="photo" type="file" accept="image/*">
+
+<img id="preview" class="hidden" style="width:100%;max-height:180px;object-fit:contain">
+
 <input id="name" placeholder="Nome do produto">
 <textarea id="description" placeholder="Descrição do produto"></textarea>
 <input id="price" type="number" min="0.01" step="0.01" placeholder="Preço (R$)">
+
 <button onclick="saveProduct()">Salvar produto</button>
 <button onclick="clearForm()">Limpar</button>
 <button onclick="logout()">Sair</button>
+
 <p id="adminMessage" class="status"></p>
 </div>
 </div>
@@ -67,6 +76,7 @@ footer{text-align:center;color:#888;padding:25px}
 <p>Precisa de ajuda? Fale com nosso suporte!</p>
 <button onclick="support()">Falar com suporte</button>
 </footer>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const SUPABASE_URL="https://avnpdopyctkrlrulxyop.supabase.co";
@@ -77,10 +87,29 @@ const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 let products=[];
 let editingId=null;
 let isAdmin=false;
+let oldImage=null;
 
 function safe(s){
 return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
+
+document.getElementById("photo").addEventListener("change",function(){
+const file=this.files[0];
+if(!file)return;
+if(!file.type.startsWith("image/")){
+alert("Escolha uma imagem.");
+this.value="";
+return;
+}
+if(file.size>5*1024*1024){
+alert("A imagem deve ter no máximo 5 MB.");
+this.value="";
+return;
+}
+const preview=document.getElementById("preview");
+preview.src=URL.createObjectURL(file);
+preview.classList.remove("hidden");
+});
 
 async function loadProducts(){
 document.getElementById("status").textContent="Carregando produtos...";
@@ -97,6 +126,7 @@ function render(){
 document.getElementById("status").textContent=products.length?"":"Nenhum produto cadastrado ainda.";
 document.getElementById("products").innerHTML=products.map(p=>`
 <div class="product">
+${p.image_url?`<img src="${safe(p.image_url)}" alt="${safe(p.name)}">`:""}
 <div class="product-name"><h3>${safe(p.name)}</h3></div>
 <div class="product-description">${safe(p.description)}</div>
 <div class="price">R$ ${Number(p.price).toFixed(2).replace(".",",")}</div>
@@ -105,8 +135,7 @@ ${isAdmin?`
 <button onclick="editProduct('${safe(p.id)}')">Editar</button>
 <button onclick="removeProduct('${safe(p.id)}')">Excluir</button>
 `:""}
-</div>
-`).join("");
+</div>`).join("");
 }
 
 async function checkUser(user){
@@ -120,18 +149,18 @@ render();
 async function login(){
 const email=document.getElementById("email").value.trim();
 const password=document.getElementById("password").value;
-const message=document.getElementById("loginMessage");
-if(!email||!password){message.textContent="Preencha e-mail e senha.";return;}
-message.textContent="Entrando...";
+const msg=document.getElementById("loginMessage");
+if(!email||!password){msg.textContent="Preencha e-mail e senha.";return;}
+msg.textContent="Entrando...";
 const {data,error}=await db.auth.signInWithPassword({email,password});
-if(error){message.textContent="Erro: "+error.message;return;}
+if(error){msg.textContent="Erro: "+error.message;return;}
 if(data.user.id!==ADMIN_UID){
 await db.auth.signOut();
-message.textContent="Conta sem permissão de administrador.";
+msg.textContent="Conta sem permissão.";
 return;
 }
 await checkUser(data.user);
-message.textContent="";
+msg.textContent="";
 }
 
 async function logout(){
@@ -143,9 +172,13 @@ await checkUser(null);
 
 function clearForm(){
 editingId=null;
+oldImage=null;
 document.getElementById("name").value="";
 document.getElementById("description").value="";
 document.getElementById("price").value="";
+document.getElementById("photo").value="";
+document.getElementById("preview").src="";
+document.getElementById("preview").classList.add("hidden");
 }
 
 function editProduct(id){
@@ -153,37 +186,65 @@ if(!isAdmin)return;
 const p=products.find(x=>String(x.id)===String(id));
 if(!p)return;
 editingId=id;
+oldImage=p.image_url||null;
 document.getElementById("name").value=p.name;
 document.getElementById("description").value=p.description;
 document.getElementById("price").value=p.price;
+document.getElementById("preview").src=oldImage||"";
+document.getElementById("preview").classList.toggle("hidden",!oldImage);
 document.getElementById("adminArea").scrollIntoView({behavior:"smooth"});
 }
 
 async function saveProduct(){
 if(!isAdmin)return;
+
 const name=document.getElementById("name").value.trim();
 const description=document.getElementById("description").value.trim();
 const price=Number(document.getElementById("price").value);
-const message=document.getElementById("adminMessage");
+const file=document.getElementById("photo").files[0];
+const msg=document.getElementById("adminMessage");
+
 if(!name||!description||!Number.isFinite(price)||price<=0){
-message.textContent="Preencha todos os campos corretamente.";
+msg.textContent="Preencha todos os campos corretamente.";
 return;
 }
-message.textContent="Salvando...";
-const p={name,description,price};
+
+msg.textContent="Salvando...";
+let image_url=oldImage;
+
+if(file){
+const extension=file.name.split(".").pop().toLowerCase();
+const path=crypto.randomUUID()+"."+extension;
+
+const {error:uploadError}=await db.storage
+.from("product-images").upload(path,file,{upsert:false,contentType:file.type});
+
+if(uploadError){
+msg.textContent="Erro ao enviar foto: "+uploadError.message;
+return;
+}
+
+const {data:urlData}=db.storage.from("product-images").getPublicUrl(path);
+image_url=urlData.publicUrl;
+}
+
+const product={name,description,price,image_url};
 let result;
+
 if(editingId){
-result=await db.from("products").update(p).eq("id",editingId);
+result=await db.from("products").update(product).eq("id",editingId);
 }else{
-result=await db.from("products").insert(p);
+result=await db.from("products").insert(product);
 }
+
 if(result.error){
-message.textContent="Erro: "+result.error.message;
+msg.textContent="Erro ao salvar: "+result.error.message;
 return;
 }
+
 clearForm();
 await loadProducts();
-message.textContent="Produto salvo com sucesso!";
+msg.textContent="Produto salvo com sucesso!";
 }
 
 async function removeProduct(id){
@@ -212,7 +273,7 @@ checkUser(session?.user||null);
 async function start(){
 const {data,error}=await db.auth.getSession();
 if(error){
-document.getElementById("status").textContent="Erro de autenticação: "+error.message;
+document.getElementById("status").textContent="Erro: "+error.message;
 return;
 }
 await checkUser(data.session?.user||null);
