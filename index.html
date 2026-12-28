@@ -153,7 +153,8 @@ footer{
 
 <div class="products" id="products"></div>
 
-<div class="admin">
+<!-- PAINEL ADMINISTRATIVO -->
+<div class="admin hidden" id="adminArea">
 
 <h2>🔐 Administração</h2>
 
@@ -295,11 +296,14 @@ async function checkUser(user){
 
 isAdmin = !!user && user.id === ADMIN_UID;
 
+document.getElementById("adminArea")
+.classList.toggle("hidden", !isAdmin);
+
 document.getElementById("login")
-.classList.toggle("hidden",isAdmin);
+.classList.toggle("hidden", isAdmin);
 
 document.getElementById("panel")
-.classList.toggle("hidden",!isAdmin);
+.classList.toggle("hidden", !isAdmin);
 
 render();
 }
@@ -361,9 +365,7 @@ function clearForm(){
 editingId = null;
 
 document.getElementById("name").value = "";
-
 document.getElementById("description").value = "";
-
 document.getElementById("price").value = "";
 }
 
@@ -378,9 +380,7 @@ if(!p)return;
 editingId = id;
 
 document.getElementById("name").value = p.name;
-
 document.getElementById("description").value = p.description;
-
 document.getElementById("price").value = p.price;
 
 window.scrollTo({
