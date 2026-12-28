@@ -14,6 +14,282 @@ header p{color:#aaa}
 main{padding:18px;max-width:900px;margin:auto}
 h2{color:#ff3333}
 .products{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+.product,.admin{background:#181818;border:1px solid #333;border-radius:12px;padding:18px}
+.product h3{margin-top:0}
+.price{font-size:23px;color:#ff3333;font-weight:bold}
+button{background:#e32626;color:white;border:0;padding:12px 16px;border-radius:7px;font-weight:bold;cursor:pointer;margin:4px}
+button:hover{background:#a91515}
+input,textarea{width:100%;padding:12px;margin:7px 0;background:#222;color:white;border:1px solid #555;border-radius:6px}
+.admin{margin-top:30px}
+.hidden{display:none}
+footer{text-align:center;color:#888;padding:25px}
+.status{color:#aaa;font-size:13px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🎮 MAYCON STORE</h1>
+<p>Sua loja de produtos digitais!</p>
+</header>
+
+<main>
+<h2>🔥 Nossos produtos</h2>
+<p id="status" class="status">Carregando produtos...</p>
+<div class="products" id="products"></div>
+
+<div class="admin">
+<h2>🔐 Administração</h2>
+
+<div id="login">
+<p>Somente o administrador pode acessar.</p>
+<input id="email" type="email" placeholder="Seu e-mail">
+<input id="password" type="password" placeholder="Sua senha">
+<button onclick="login()">Entrar</button>
+<p id="loginMessage" class="status"></p>
+</div>
+
+<div id="panel" class="hidden">
+<p>Administrador conectado!</p>
+<input id="name" placeholder="Nome do produto">
+<textarea id="description" placeholder="Descrição do produto"></textarea>
+<input id="price" type="number" min="0.01" step="0.01" placeholder="Preço (R$)">
+<button onclick="saveProduct()">Salvar produto</button>
+<button onclick="clearForm()">Limpar</button>
+<button onclick="logout()">Sair</button>
+<p id="adminMessage" class="status"></p>
+</div>
+</div>
+</main>
+
+<footer>
+<p>© 2026 Maycon Store - Todos os direitos reservados.</p>
+<p>Precisa de ajuda? Fale com nosso suporte!</p>
+<button onclick="support()">Falar com suporte</button>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = "https://avnpdopyctkrlrulxyop.supabase.co";
+const SUPABASE_KEY = "sb_publishable_J9_2S8e4wAh2mPnfrQEctQ_UVx_PGSc";
+
+const ADMIN_UID = "982bf020-ee52-4ff1-a005-489ccdd0a789";
+
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+let products = [];
+let editingId = null;
+let isAdmin = false;
+
+function safe(s){
+  return String(s ?? "").replace(/[&<>"']/g,c=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",
+    '"':"&quot;","'":"&#39;"
+  }[c]));
+}
+
+async function loadProducts(){
+  document.getElementById("status").textContent="Carregando produtos...";
+
+  const {data,error}=await db
+    .from("products")
+    .select("*")
+    .order("created_at",{ascending:false});
+
+  if(error){
+    document.getElementById("status").textContent=
+      "Erro ao carregar produtos: "+error.message;
+    return;
+  }
+
+  products=data || [];
+  render();
+}
+
+function render(){
+  document.getElementById("status").textContent=
+    products.length ? "" : "Nenhum produto cadastrado ainda.";
+
+  document.getElementById("products").innerHTML=products.map(p=>`
+    <div class="product">
+      <h3>${safe(p.name)}</h3>
+      <p>${safe(p.description)}</p>
+      <div class="price">R$ ${Number(p.price).toFixed(2)}</div>
+      <button onclick="buy('${p.id}')">Comprar</button>
+      ${isAdmin ? `
+        <button onclick="editProduct('${p.id}')">Editar</button>
+        <button onclick="removeProduct('${p.id}')">Excluir</button>
+      ` : ""}
+    </div>
+  `).join("");
+}
+
+async function checkUser(user){
+  isAdmin=!!user && user.id===ADMIN_UID;
+
+  document.getElementById("login").classList.toggle("hidden",isAdmin);
+  document.getElementById("panel").classList.toggle("hidden",!isAdmin);
+
+  render();
+}
+
+async function login(){
+  const email=document.getElementById("email").value.trim();
+  const password=document.getElementById("password").value;
+  const message=document.getElementById("loginMessage");
+
+  if(!email || !password){
+    message.textContent="Preencha e-mail e senha.";
+    return;
+  }
+
+  message.textContent="Entrando...";
+
+  const {data,error}=await db.auth.signInWithPassword({
+    email,password
+  });
+
+  if(error){
+    message.textContent="Erro: "+error.message;
+    return;
+  }
+
+  if(data.user.id!==ADMIN_UID){
+    await db.auth.signOut();
+    message.textContent="Esta conta não tem permissão de administrador.";
+    return;
+  }
+
+  await checkUser(data.user);
+  message.textContent="";
+}
+
+async function logout(){
+  await db.auth.signOut();
+  isAdmin=false;
+  clearForm();
+  await checkUser(null);
+}
+
+function clearForm(){
+  editingId=null;
+  document.getElementById("name").value="";
+  document.getElementById("description").value="";
+  document.getElementById("price").value="";
+}
+
+function editProduct(id){
+  if(!isAdmin)return;
+
+  const p=products.find(x=>x.id===id);
+  if(!p)return;
+
+  editingId=id;
+  document.getElementById("name").value=p.name;
+  document.getElementById("description").value=p.description;
+  document.getElementById("price").value=p.price;
+
+  window.scrollTo(0,document.body.scrollHeight);
+}
+
+async function saveProduct(){
+  if(!isAdmin)return;
+
+  const name=document.getElementById("name").value.trim();
+  const description=document.getElementById("description").value.trim();
+  const price=Number(document.getElementById("price").value);
+  const message=document.getElementById("adminMessage");
+
+  if(!name || !description || !Number.isFinite(price) || price<=0){
+    message.textContent="Preencha todos os campos corretamente.";
+    return;
+  }
+
+  const p={name,description,price};
+
+  let result;
+
+  if(editingId){
+    result=await db.from("products")
+      .update(p).eq("id",editingId);
+  }else{
+    result=await db.from("products").insert(p);
+  }
+
+  if(result.error){
+    message.textContent="Erro ao salvar: "+result.error.message;
+    return;
+  }
+
+  message.textContent="Produto salvo com sucesso!";
+  clearForm();
+  await loadProducts();
+}
+
+async function removeProduct(id){
+  if(!isAdmin)return;
+  if(!confirm("Deseja excluir este produto?"))return;
+
+  const {error}=await db.from("products").delete().eq("id",id);
+
+  if(error){
+    alert("Erro ao excluir: "+error.message);
+    return;
+  }
+
+  await loadProducts();
+}
+
+function support(){
+  window.open("https://wa.me/5522997676868","_blank");
+}
+
+function buy(id){
+  const p=products.find(x=>x.id===id);
+  if(!p)return;
+
+  const msg="Olá! Quero comprar: "+p.name+
+    " - R$ "+Number(p.price).toFixed(2);
+
+  window.open(
+    "https://wa.me/5522997676868?text="+encodeURIComponent(msg),
+    "_blank"
+  );
+}
+
+db.auth.onAuthStateChange((event,session)=>{
+  checkUser(session?.user || null);
+});
+
+async function start(){
+  const {data}=await db.auth.getSession();
+  await checkUser(data.session?.user || null);
+  await loadProducts();
+}
+
+start();
+</script>
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maycon Store</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090909;color:white;font-family:Arial,sans-serif}
+header{background:#151515;padding:22px;text-align:center;border-bottom:2px solid #e32626}
+header h1{color:#ff2929;margin:0;font-size:30px}
+header p{color:#aaa}
+main{padding:18px;max-width:900px;margin:auto}
+h2{color:#ff3333}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
 .product{background:#181818;border:1px solid #333;border-radius:12px;padding:18px}
 .product h3{margin-top:0}
 .price{font-size:23px;color:#ff3333;font-weight:bold}
